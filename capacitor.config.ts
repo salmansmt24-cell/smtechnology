@@ -4,7 +4,7 @@ const config: CapacitorConfig = {
  appName: "Renesa Coaching Center",
  webDir: "public",
  server: {
-  url: "https://renesa-coaching-center-toi-toi.vercel.app",
+  url: "https://renesa-coaching-center.vercel.app",
   cleartext: false
  },
  android: { allowMixedContent: false }
