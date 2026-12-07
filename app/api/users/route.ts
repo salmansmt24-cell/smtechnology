@@ -12,7 +12,7 @@ export async function POST(req:NextRequest){
  if(b.role==="guardian"&&(!Array.isArray(b.studentIds)||!b.studentIds.length))return NextResponse.json({error:"Guardian-এর অন্তত একজন শিক্ষার্থী নির্বাচন করুন"},{status:400});
  const c=await db.connect();try{await c.query("BEGIN");const hash=await bcrypt.hash(b.password,12);const r=await c.query("INSERT INTO users(name,email,password_hash,role,phone) VALUES($1,$2,$3,$4,$5) RETURNING id,name,email,role,phone,is_active",[b.name,String(b.email).toLowerCase(),hash,b.role,b.phone||null]);const u=r.rows[0];
  if(b.role==="student"){const link=await c.query("UPDATE students SET user_id=$1 WHERE id=$2 AND user_id IS NULL RETURNING id",[u.id,b.studentId]);if(!link.rowCount)throw new Error("শিক্ষার্থী পাওয়া যায়নি অথবা আগে account যুক্ত আছে");}
- if(b.role==="guardian"){for(const sid of b.studentIds){await c.query("INSERT INTO guardian_student_links(guardian_user_id,student_id,relationship) VALUES($1,$2,$3)",[u.id,sid,b.relationship||"Guardian"]);}}
+ if(b.role==="guardian"){for(const sid of b.studentIds){await c.query("INSERT INTO guardian_student_links(guardian_user_id,student_id,relationship) VALUES($1,$2,$3)",[u.id,sid,b.relationship||"Guardian"]);}}\n if(b.role==="teacher"){await c.query("INSERT INTO teachers(user_id,name,email,phone,subject) VALUES($1,$2,$3,$4,$5)",[u.id,b.name,String(b.email).toLowerCase(),b.phone||null,b.subject||null]);}
  await c.query("COMMIT");return NextResponse.json({user:u},{status:201});
  }catch(e:any){await c.query("ROLLBACK");return NextResponse.json({error:e?.message?.includes("duplicate")?"ইমেইলটি আগে থেকেই ব্যবহৃত হচ্ছে":"Account তৈরি বা link করা যায়নি"},{status:409});}finally{c.release();}
 }
