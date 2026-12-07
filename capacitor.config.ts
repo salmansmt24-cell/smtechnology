@@ -3,7 +3,7 @@ const config: CapacitorConfig = {
   appId: "com.launchdeck.mobile",
   appName: "LaunchDeck",
   webDir: "out",
-  server: { url: "https://launchdeck.vercel.app", cleartext: false, androidScheme: "https" },
+  server: { url: "https://launchdeck-toi-toi.vercel.app", cleartext: false, androidScheme: "https" },
   android: { allowMixedContent: false }
 };
 export default config;
