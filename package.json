@@ -8,7 +8,8 @@
     "start": "next start",
     "lint": "tsc --noEmit",
     "cap:sync": "cap sync android",
-    "cap:open": "cap open android"
+    "cap:open": "cap open android",
+    "android:build": "cap sync android"
   },
   "dependencies": {
     "@capacitor/android": "^7.4.3",
