@@ -1,9 +1,8 @@
 import type { CapacitorConfig } from "@capacitor/cli";
 const config: CapacitorConfig = {
-  appId: "com.launchdeck.mobile",
-  appName: "LaunchDeck",
-  webDir: "public",
-  server: { url: "https://launchdeck-toi-toi.vercel.app", cleartext: false, androidScheme: "https" },
-  android: { allowMixedContent: false }
+ appId: "com.renesa.coaching",
+ appName: "Renesa Coaching Center",
+ webDir: "public",
+ android: { allowMixedContent: false }
 };
 export default config;
