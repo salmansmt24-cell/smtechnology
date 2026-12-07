@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";import { db } from "@/lib/db";import { requireUser } from "@/lib/session";export const runtime="nodejs";
-export async function GET(){const a=await requireUser();if(a.response)return a.response;const [students,attendance,fees,pending,activity]=await Promise.all([
+export async function GET(){const a=await requireUser(["super_admin","admin","accountant","teacher"]);if(a.response)return a.response;const [students,attendance,fees,pending,activity]=await Promise.all([
 db.query("SELECT COUNT(*)::int AS total,COUNT(*) FILTER(WHERE status='active')::int AS active FROM students"),
 db.query("SELECT COUNT(*) FILTER(WHERE status='present')::int AS present,COUNT(*)::int AS total FROM attendance WHERE attendance_date=CURRENT_DATE"),
 db.query("SELECT COALESCE(SUM(amount),0)::numeric AS collected FROM fee_payments WHERE date_trunc('month',paid_at)=date_trunc('month',CURRENT_DATE)"),
