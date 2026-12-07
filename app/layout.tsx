@@ -1,20 +1,13 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
-import AuthGate from "@/components/AuthGate";
-
 export const metadata: Metadata = {
-  title: "LaunchDeck — Your apps, one place",
-  description: "A personal launchpad for your favourite web apps.",
-  manifest: "/manifest.json",
-  applicationName: "LaunchDeck",
-  appleWebApp: { capable: true, statusBarStyle: "default", title: "LaunchDeck" }
+ title: "রেনেসাঁ | Renesa Coaching Center",
+ description: "Smart coaching center management for students, attendance, fees, teachers and results.",
+ manifest: "/manifest.json",
+ applicationName: "Renesa Coaching Center",
+ appleWebApp: { capable: true, statusBarStyle: "default", title: "রেনেসাঁ" }
 };
-export const viewport: Viewport = {
-  themeColor: "#0b1020",
-  width: "device-width",
-  initialScale: 1,
-  viewportFit: "cover"
-};
+export const viewport: Viewport = { themeColor: "#7256d8", width: "device-width", initialScale: 1, viewportFit: "cover" };
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="en"><body><AuthGate>{children}</AuthGate></body></html>;
+ return <html lang="bn"><body>{children}</body></html>;
 }
