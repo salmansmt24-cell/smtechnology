@@ -2,8 +2,9 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { createAuthClient } from "@neon/auth/next";
-const authClient = createAuthClient();
 import { AppWindow, ArrowUpRight, Bookmark, Check, ChevronDown, CircleHelp, ExternalLink, Grid2X2, LayoutDashboard, Link2, ListFilter, Plus, Search, Settings2, ShieldCheck, Smartphone, Sparkles, Trash2, X } from "lucide-react";
+
+const authClient = createAuthClient();
 
 type WebApp = { id: string; name: string; url: string; category: string; color: string; createdAt: number };
 const starterApps: WebApp[] = [
