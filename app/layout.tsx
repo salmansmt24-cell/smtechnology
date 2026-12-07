@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
+import AuthGate from "@/components/AuthGate";
 
 export const metadata: Metadata = {
   title: "LaunchDeck — Your apps, one place",
@@ -15,5 +16,5 @@ export const viewport: Viewport = {
   viewportFit: "cover"
 };
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="en"><body>{children}</body></html>;
+  return <html lang="en"><body><AuthGate>{children}</AuthGate></body></html>;
 }
